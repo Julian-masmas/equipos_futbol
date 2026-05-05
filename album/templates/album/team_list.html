@@ -1,1 +1,66 @@
-<h1> {{ object_list }} </h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Equipos Disponibles</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'album/styles.css' %}">
+    <style>
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .team-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .team-shield {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #667eea;
+            margin-bottom: 15px;
+        }
+        .team-name {
+            font-size: 1.5em;
+            color: #333;
+            margin: 0;
+        }
+        .players-count {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card" style="width: 90%; max-width: 1200px;">
+        <h1>Equipos Disponibles</h1>
+        <div class="teams-grid">
+            {% for team in object_list %}
+            <a href="{% url 'team-detail' team.pk %}" class="team-card">
+                <img class="team-shield" src="{{ team.shield.url }}" alt="{{ team.name }} Shield">
+                <h2 class="team-name">{{ team.name }}</h2>
+                <div class="players-count">{{ team.get_players.count }} jugadores</div>
+            </a>
+            {% empty %}
+            <p>No hay equipos registrados.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

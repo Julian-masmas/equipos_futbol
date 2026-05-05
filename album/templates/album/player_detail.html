@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Player Detail</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'album/styles.css' %}">
+</head>
+<body>
+
+<div class="card">
+    <h1>{{ Player.first_name }} {{ Player.last_name }}</h1>
+    <img class="player-photo" src="{{ Player.photo.url }}" alt="Player Photo">
+    
+    <div class="info-section team-info">
+        <div class="info-label">Equipo</div>
+        <div class="info-value">{{ Player.team }}</div>
+    </div>
+    
+    <div class="info-section">
+        <div class="info-label">Altura</div>
+        <div class="info-value">{{ Player.height }} m</div>
+    </div>
+    
+    <div class="info-section">
+        <div class="info-label">Peso</div>
+        <div class="info-value">{{ Player.weight }} kg</div>
+    </div>
+    <a class="back-link" href="{% url 'team-detail' Player.team.pk %}">Volver al Equipo</a>
+</div>
+
+
+</body>
+</html>
